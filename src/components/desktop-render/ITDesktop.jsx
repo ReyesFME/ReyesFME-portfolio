@@ -22,6 +22,9 @@ import codingIcon  from '../../assets/shared/laptop.png';
 import sysDocIcon  from '../../assets/shared/document.png';
 import mmIcon      from '../../assets/shared/floppy.png';
 import gameIcon    from '../../assets/shared/game.png';
+import IDPictureDesigned from '../../assets/shared/website-img.png';
+import IDPictureDesigned2 from '../../assets/shared/website-img-darkmode.png';
+
 
 // --- CUSTOM INTERACTIVE VIEWERS ---
 import CPUSchedulerApp        from '../shared/CPU_Scheduling/CPUScheduler.jsx';
@@ -297,31 +300,43 @@ const ITDesktop = ({ togglePersona, isLightMode, toggleLightMode }) => {
         </aside>
 
         <main className="itd-main">
-          <div className="itd-name-block">
-            <img src={professionalFirstName} alt="Fiona" className="itd-name-first" draggable="false" />
-            <PersonaToggle
-              currentPersona="it"
-              togglePersona={togglePersona}
-              isInline={true}
-              isLightMode={isLightMode}
+          {/* ── HERO: portrait on the left, all text on the right ── */}
+          <div className="itd-hero">
+            <img
+              src={isLightMode ? IDPictureDesigned : IDPictureDesigned2}
+              alt="ProfessionalPic"
+              className="itd-image"
+              draggable="false"
             />
-            <img src={professionalLastName}  alt="Reyes" className="itd-name-last"  draggable="false" />
-          </div>
 
-          <p className="itd-tagline">{BIO}</p>
+            <div className="itd-hero-text">
+              <div className="itd-name-block">
+                <img src={professionalFirstName} alt="Fiona" className="itd-name-first" draggable="false" />
+                <PersonaToggle
+                  currentPersona="it"
+                  togglePersona={togglePersona}
+                  isInline={true}
+                  isLightMode={isLightMode}
+                />
+                <img src={professionalLastName} alt="Reyes" className="itd-name-last" draggable="false" />
+              </div>
 
-          <button className="itd-show-more" type="button" onClick={() => setShowMoreInfo(v => !v)}>
-            {showMoreInfo ? '∧ Hide Information' : 'v Show More Information'}
-          </button>
+              <p className="itd-tagline">{BIO}</p>
 
-          {showMoreInfo && (
-            <div className="itd-more-info-panel">
-              <p> Valenzuela City, Philippines</p>
-              <p> Bachelor of Science in Information Technology</p>
-              <p> Expected graduation: 2027</p>
-              <p> On-the-job training: Completed</p>
+              <button className="itd-show-more" type="button" onClick={() => setShowMoreInfo(v => !v)}>
+                {showMoreInfo ? '∧ Hide Information' : 'v Show More Information'}
+              </button>
+
+              {showMoreInfo && (
+                <div className="itd-more-info-panel">
+                  <p> Valenzuela City, Philippines</p>
+                  <p> Bachelor of Science in Information Technology</p>
+                  <p> Expected graduation: 2027</p>
+                  <p> On-the-job training: Completed</p>
+                </div>
+              )}
             </div>
-          )}
+          </div>
 
           <h2 className="itd-section-heading">Professional / School Works</h2>
 

@@ -20,6 +20,9 @@ import mmIcon      from '../../assets/shared/floppy.png';
 import gameIcon    from '../../assets/shared/game.png';
 import linkedinIcon from '../../assets/shared/linkedin-icon.png';
 import gmailIcon    from '../../assets/shared/gmail-icon.png';
+import IDPictureDesignedMob from '../../assets/shared/website-img.png';
+import IDPictureDesignedMobDark from '../../assets/shared/website-img-darkmode.png';
+
 
 import CPUSchedulerApp        from '../shared/CPU_Scheduling/CPUScheduler.jsx';
 import TtrpgBookReader        from '../TTRPG/TtrpgBookReader.jsx';
@@ -327,6 +330,14 @@ const ITMobile = ({ togglePersona, isLightMode, toggleLightMode }) => {
           />
           <img src={professionalLastName}  alt="Reyes" className="itm-name-img" draggable="false" />
         </div>
+
+        <img
+          src={isLightMode ? IDPictureDesignedMob : IDPictureDesignedMobDark}
+          alt="Professional portrait"
+          className="mob-img-professional"
+          draggable="false"
+        />
+
 
         <ThemeFab isLight={isLightMode} onToggle={toggleLightMode} />
 

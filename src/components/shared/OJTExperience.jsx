@@ -2,6 +2,8 @@ import React, { useMemo, useState, useCallback } from 'react';
 import '../../styles/ojt-experience.css';
 import ojtMd from '../../data/Summarized_report_of_OJT_EXP.md?raw';
 import { ojtGazette as cfg } from '../../data/ojtGazette.js';
+import professionalFirstName from '../../assets/shared/Fiona-tag.png';
+import professionalLastName from '../../assets/shared/Reyes-tag.png';
 
 /* ---------- tiny markdown parser (only what this file uses) ---------- */
 function parseMd(src) {
@@ -294,7 +296,7 @@ export default function OjtExperience() {
   const stickers = cfg.stickers || [];
 
   const [slide, setSlide] = useState(0);
-  const [openSkill, setOpenSkill] = useState(0);
+  const [openSkill, setOpenSkill] = useState(-1);
 
   const go = useCallback(
     (dir) => {

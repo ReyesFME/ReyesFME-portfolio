@@ -58,6 +58,14 @@
   flex-shrink: 0;
 }
 
+.mob-img-professional {
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
 .itm-theme-toggle {
   margin: 10px 0 2px;
   border: 1px solid var(--itm-border-bright);

@@ -443,13 +443,49 @@
   box-sizing: border-box;
 }
 
+/* ── HERO: portrait on the left, ALL text on the right ───── */
+
+.itd-hero {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(16px, 3vw, 44px);
+  width: 100%;
+  max-width: 1180px;
+  box-sizing: border-box;
+}
+
+.itd-hero .itd-image {
+  flex: 0 0 clamp(220px, 34%, 400px);
+  width: clamp(220px, 34%, 400px);
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.itd-hero-text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;      /* every child hugs the right edge */
+  text-align: right;
+}
+
+/*
+  Want the text LEFT-aligned next to the portrait instead?
+  Change in .itd-hero-text: align-items -> flex-start, text-align -> left
+  Change in .itd-name-block: justify-content -> flex-start
+  Change in .itd-tagline: text-align -> left, margin -> 0 auto 10px 0
+*/
+
 /* ── NAME BLOCK ──────────────────────────────────────────── */
 
 .itd-name-block {
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   gap: clamp(10px, 2.5vw, 36px);
   margin-bottom: 20px;
   flex-wrap: nowrap;
@@ -494,12 +530,12 @@
   font-size: clamp(0.7rem, 0.9vw, 0.88rem);
   font-weight: 400;
   color: var(--itd-text);
-  text-align: center;
+  text-align: right;
   line-height: 1.75;
-  margin: 0 0 10px;
+  margin: 0 0 10px auto;
   letter-spacing: 0.02em;
   max-width: min(700px, 100%);
-  padding: 0 8px;
+  padding: 0;
   box-sizing: border-box;
   white-space: normal;
   word-break: break-word;
@@ -516,6 +552,7 @@
   margin-bottom: 24px;
   transition: color 0.15s;
   padding: 0;
+  text-align: right;
 }
 
 .itd-show-more:hover,
@@ -527,12 +564,13 @@
 .itd-more-info-panel {
   background: var(--itd-red-faint);
   border: 1px solid var(--itd-red-soft);
-  border-left: 3px solid var(--itd-red);
+  border-right: 3px solid var(--itd-red);   /* accent bar on the right edge to match right alignment */
   border-radius: var(--itd-radius);
   padding: 12px 20px;
-  margin-bottom: 20px;
+  margin: 0 0 20px auto;
   width: 100%;
   max-width: 400px;
+  text-align: right;
   animation: itd-fade-in 0.2s ease;
   box-sizing: border-box;
 }
@@ -550,6 +588,12 @@
 @keyframes itd-fade-in {
   from { opacity: 0; transform: translateY(-6px); }
   to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* fallback for the portrait if it is ever used outside .itd-hero */
+.itd-image {
+  width: 40%;
+  height: auto;
 }
 
 /* ── SECTION HEADING ─────────────────────────────────────── */
@@ -1510,6 +1554,30 @@
   .itd-name-block .persona-toggle-logo { height: clamp(34px, 5.5vh, 65px) !important; }
   .itd-project-body { flex-direction: column; }
   .itd-project-preview { width: 100%; }
+
+  /* hero: stack portrait above the text and center everything */
+  .itd-hero {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .itd-hero .itd-image {
+    flex: 0 0 auto;
+    width: min(320px, 80%);
+  }
+  .itd-hero-text {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+  .itd-name-block { justify-content: center; }
+  .itd-tagline { text-align: center; margin: 0 auto 10px; }
+  .itd-show-more { text-align: center; }
+  .itd-more-info-panel {
+    margin: 0 auto 20px;
+    text-align: center;
+    border-right: 1px solid var(--itd-red-soft);
+    border-left: 3px solid var(--itd-red);
+  }
 }
 
 /* ══════════════════════════════════════════════════════════

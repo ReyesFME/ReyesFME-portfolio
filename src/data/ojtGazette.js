@@ -5,6 +5,12 @@ import logoHdd    from '../assets/shared/OJT_Related/hdd.png';
 import logoM365   from '../assets/shared/OJT_Related/ms365admin.png';
 import logoOffice from '../assets/shared/OJT_Related/MSOffice.png';
 import logoGoogle from '../assets/shared/OJT_Related/googleworkplace.png';
+import docu1      from '../assets/shared/OJT_Related/Docu/docu_1.jpg';
+import docu2      from '../assets/shared/OJT_Related/Docu/docu_2.jpg';
+import docu3      from '../assets/shared/OJT_Related/Docu/docu_3.jpeg';
+import docu4      from '../assets/shared/OJT_Related/Docu/docu_4.jpg';
+import docu5      from '../assets/shared/OJT_Related/Docu/docu_5.jpg';
+import docu6      from '../assets/shared/OJT_Related/Docu/docu_6.jpg';
 
 // ── Skill stickers: src/assets/shared/OJT_Related/icon-designs/ ──────
 import stkImaging  from '../assets/shared/OJT_Related/icon-designs/disk-imaging.svg';
@@ -13,8 +19,6 @@ import stkHardware from '../assets/shared/OJT_Related/icon-designs/system-unit.s
 import stkNetwork  from '../assets/shared/OJT_Related/icon-designs/network.svg';
 import stkIdentity from '../assets/shared/OJT_Related/icon-designs/sysad-account.svg';
 import stkAv       from '../assets/shared/OJT_Related/icon-designs/monitor.svg';
-
-// import photoLab1  from '../assets/shared/OJT_Related/lab-1.jpg';
 
 export const ojtGazette = {
   // Header
@@ -30,7 +34,12 @@ export const ojtGazette = {
 
   // ── Big image on the right: add as many as needed/preferred (arrows appear) ──
   photos: [
-    // { src: photoLab1, caption: 'Imaging a laboratory fleet' },
+    { src: docu1, caption: 'Hardware diagnostics and component inspection' },
+    { src: docu2, caption: 'Working through an on-site technical task' },
+    { src: docu3, caption: 'OJT documentation with the MIS Intern team' },
+    { src: docu4, caption: 'Classroom and laboratory workstation setup' },
+    { src: docu5, caption: 'Desktop computer maintenance and diagnostics' },
+    { src: docu6, caption: 'Supporting workstation configuration and software setup' },
   ],
 
   // ── Skill badges: SAME as the skills in the .md file ───────────────
